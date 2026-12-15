@@ -7,12 +7,14 @@
 
   <style>
     :root {
-      --hitam: #080d16;
-      --biru-gelap: #101e36;
-      --biru-cerah: #70c9ff;
-      --putih: #f5f8ff;
-      --teks-lembut: #c3d1e5;
-      --garisan: #2a4262;
+      --putih: #ffffff;
+      --biru-pucat: #edf6ff;
+      --biru-cerah: #ceeaff;
+      --biru: #1b5bbd;
+      --teks: #102d52;
+      --teks-sekunder: #35516e;
+      --garisan: #c5daef;
+      --tinggi-header: 4.5rem;
     }
 
     * {
@@ -21,9 +23,13 @@
 
     body {
       margin: 0;
-      background: var(--hitam);
-      color: var(--putih);
+      background: var(--biru-pucat);
+      color: var(--teks);
       font: 1rem/1.65 system-ui, sans-serif;
+    }
+
+    [hidden] {
+      display: none !important;
     }
 
     .container {
@@ -32,50 +38,113 @@
     }
 
     a {
-      color: var(--biru-cerah);
-      text-underline-offset: 0.2em;
+      color: var(--biru);
+      text-underline-offset: 0.18em;
     }
 
-    a:hover {
-      color: var(--putih);
+    a:focus-visible,
+    summary:focus-visible,
+    .jadual-bekas:focus-visible {
+      outline: 3px solid var(--biru);
+      outline-offset: 3px;
     }
 
-    a:focus-visible {
-      outline: 2px solid var(--biru-cerah);
-      outline-offset: 4px;
-    }
-
-    .bar-atas {
-      padding-block: 1rem;
+    .header {
+      position: sticky;
+      z-index: 1;
+      top: 0;
+      background: var(--putih);
       border-bottom: 1px solid var(--garisan);
     }
 
+    .bar-atas {
+      display: flex;
+      min-height: var(--tinggi-header);
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
     .logo {
-      color: var(--putih);
+      color: var(--teks);
       font-weight: 750;
       text-decoration: none;
     }
 
+    .pilihan {
+      position: relative;
+    }
+
+    .pilihan summary {
+      padding: 0.45rem 0.85rem;
+      border: 1px solid var(--garisan);
+      border-radius: 0.65rem;
+      background: var(--biru-pucat);
+      color: var(--biru);
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .menu {
+      position: absolute;
+      inset-block-start: calc(100% + 0.5rem);
+      inset-inline-end: 0;
+      width: min(17rem, calc(100vw - 2rem));
+      max-height: calc(100dvh - 5rem);
+      overflow-y: auto;
+      margin: 0;
+      padding: 0.4rem;
+      border: 1px solid var(--garisan);
+      border-radius: 0.8rem;
+      background: var(--putih);
+      box-shadow: 0 12px 32px #163c6622;
+      list-style: none;
+    }
+
+    .menu a {
+      display: block;
+      padding: 0.45rem 0.65rem;
+      border-radius: 0.4rem;
+      color: var(--teks);
+      text-decoration: none;
+    }
+
+    .menu a:hover,
+    .menu a[aria-current="page"] {
+      background: var(--biru-cerah);
+      color: var(--teks);
+    }
+
     .hero {
-      padding-block: clamp(3rem, 9vw, 6rem);
-      background: radial-gradient(ellipse at top right, #204777, var(--biru-gelap) 60%, var(--hitam));
-      border-bottom: 1px solid var(--garisan);
+      display: grid;
+      min-height: calc(100vh - var(--tinggi-header) - 1px);
+      min-height: calc(100svh - var(--tinggi-header) - 1px);
+      align-items: center;
+      padding-block: 3rem;
+      background: radial-gradient(ellipse at 18% 18%, #c5e8ff, transparent 58%),
+                  linear-gradient(145deg, #e9f6ff, #f8fbff 68%, #dbeeff);
+      text-align: center;
     }
 
     .subjek {
-      color: var(--biru-cerah);
+      max-width: 42ch;
+      margin: 0 auto 1rem;
+      color: var(--teks-sekunder);
       font-weight: 650;
     }
 
     h1 {
-      margin: 0.25em 0;
-      font-size: clamp(2.4rem, 7vw, 5rem);
-      line-height: 1.08;
-      letter-spacing: -0.05em;
+      margin: 0;
+      font-size: clamp(3.1rem, 10vw, 7.25rem);
+      line-height: 1.02;
+      letter-spacing: -0.065em;
+      text-wrap: balance;
     }
 
-    h1 span {
-      color: var(--biru-cerah);
+    h1 span,
+    h3 {
+      color: var(--biru);
     }
 
     h2,
@@ -85,78 +154,43 @@
 
     h2 {
       margin-top: 0;
-      font-size: clamp(1.45rem, 4vw, 2rem);
+      font-size: clamp(1.5rem, 4vw, 2.25rem);
     }
 
     h3 {
       margin: 1.5rem 0 0.5rem;
-      color: var(--biru-cerah);
     }
 
     p,
     li,
     td,
     dd {
-      color: var(--teks-lembut);
+      color: var(--teks-sekunder);
     }
 
     strong,
     th,
     dt {
-      color: var(--putih);
-    }
-
-    .intro {
-      max-width: 62ch;
-    }
-
-    .butang {
-      display: inline-block;
-      margin-top: 0.5rem;
-      padding: 0.7rem 1rem;
-      border-radius: 0.6rem;
-      background: var(--biru-cerah);
-      color: var(--hitam);
-      font-weight: 750;
-      text-decoration: none;
-    }
-
-    .butang:hover,
-    .butang:focus-visible {
-      background: var(--putih);
-      color: var(--hitam);
-    }
-
-    .menu {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin: 0;
-      padding: 1.25rem 0;
-      list-style: none;
-    }
-
-    .menu a {
-      display: block;
-      padding: 0.35rem 0.7rem;
-      border: 1px solid var(--garisan);
-      border-radius: 0.5rem;
-      text-decoration: none;
+      color: var(--teks);
     }
 
     .bahagian {
       display: grid;
       gap: 1rem;
-      padding-bottom: 2.5rem;
+      padding-block: clamp(1.25rem, 5vw, 3rem);
     }
 
     .kad {
       min-width: 0;
-      padding: clamp(1rem, 4vw, 2rem);
+      padding: clamp(1rem, 4vw, 2.5rem);
       border: 1px solid var(--garisan);
       border-radius: 1rem;
-      background: var(--biru-gelap);
-      scroll-margin-top: 1rem;
+      background: var(--putih);
+      box-shadow: 0 12px 32px #163c660d;
+    }
+
+    [id] {
+      scroll-margin-top: calc(var(--tinggi-header) + 1rem);
     }
 
     .grid-kerjaya {
@@ -169,7 +203,7 @@
       padding: 1rem;
       border: 1px solid var(--garisan);
       border-radius: 0.75rem;
-      background: var(--hitam);
+      background: var(--biru-pucat);
     }
 
     .jawatan h3 {
@@ -198,7 +232,7 @@
 
     caption {
       padding-bottom: 0.65rem;
-      color: var(--teks-lembut);
+      color: var(--teks-sekunder);
       text-align: left;
     }
 
@@ -211,412 +245,493 @@
 
     thead,
     tbody th {
-      background: var(--hitam);
+      background: var(--biru-pucat);
     }
 
     li + li {
       margin-top: 0.35rem;
     }
-
-    footer {
-      padding-block: 1rem;
-      border-top: 1px solid var(--garisan);
-    }
   </style>
 </head>
 
 <body>
-  <header id="utama">
-    <div class="bar-atas">
-      <div class="container">
-        <a class="logo" href="#utama">E-Portfolio Adam</a>
-      </div>
-    </div>
+  <header class="header">
+    <div class="container bar-atas">
+      <a class="logo" href="#utama">E-Portfolio Adam</a>
 
-    <div class="hero">
+      <nav aria-label="Navigasi portfolio">
+        <details class="pilihan" id="pilihan-bahagian">
+          <summary>Bahagian</summary>
+          <ul class="menu">
+            <li><a href="#utama">Utama</a></li>
+            <li><a href="#profil">Profil</a></li>
+            <li><a href="#kerjaya">Penerokaan Kerjaya</a></li>
+            <li><a href="#kerjaya-pilihan">Kerjaya Pilihan</a></li>
+            <li><a href="#prospek">Prospek Masa Depan</a></li>
+            <li><a href="#kemahiran">Kemahiran</a></li>
+            <li><a href="#pelan">Pelan Pembangunan</a></li>
+            <li><a href="#refleksi">Refleksi</a></li>
+            <li><a href="#bukti">Bukti dan Rujukan</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="utama">
       <div class="container">
         <p class="subjek" lang="en">
           CSA30203 · Special Topics in Computer Network Security
         </p>
         <h1>Hai, saya <span>Adam.</span></h1>
-        <p class="intro">
-          Portfolio ini menerangkan pilihan kerjaya saya dalam bidang IT,
-          kaitannya dengan keselamatan rangkaian dan langkah yang saya rancang
-          untuk membina kemahiran sebagai Secure Software Developer.
+      </div>
+    </section>
+
+    <div class="container bahagian" id="kandungan">
+      <section class="kad" id="profil">
+        <h2>A. Latar Belakang Akademik dan Minat</h2>
+
+        <!-- Isikan nama rasmi program pengajian awak di sini. -->
+        <p>
+          Saya Adam, pelajar dalam program [nama rasmi program pengajian].
+          Untuk projek tahun akhir, saya membangunkan sistem web pengurusan
+          acara universiti yang mencadangkan acara berdasarkan minat, program
+          pengajian, masa lapang dan pilihan lokasi pelajar.
         </p>
-        <a class="butang" href="#profil">Lihat profil saya ↓</a>
-      </div>
+        <p>
+          Saya berminat dengan kerja yang melibatkan pembangunan sistem web,
+          pangkalan data dan penyelesaian masalah. Melalui projek ini, saya
+          mendapat pengalaman menggunakan PHP dan MariaDB. Saya juga
+          menggunakan kemahiran penyelesaian masalah apabila menyemak punca
+          kegagalan sambungan pangkalan data semasa membina prototaip.
+        </p>
+        <p>
+          Hala tuju awal saya ialah pembangunan perisian dengan tumpuan
+          pada keselamatan aplikasi web. Saya ingin memahami cara membina
+          fungsi yang berguna sambil menjaga akses dan data pengguna.
+        </p>
+      </section>
+
+      <section class="kad" id="kerjaya">
+        <h2>B. Penerokaan Kerjaya</h2>
+        <p>
+          Saya membandingkan tiga kerjaya berdasarkan tugas, kemahiran
+          dan peluang pembangunan kerjaya.
+        </p>
+
+        <div class="grid-kerjaya">
+          <article class="jawatan">
+            <h3>Secure Software Developer</h3>
+            <dl>
+              <dt>Tugas utama</dt>
+              <dd>Membina fungsi aplikasi dengan kawalan keselamatan, menyemak kod dan membaiki kelemahan yang dikenal pasti.</dd>
+
+              <dt>Kemahiran teknikal</dt>
+              <dd>Pengaturcaraan, penulisan kod selamat, kawalan akses dan ujian perisian.</dd>
+
+              <dt>Kemahiran profesional</dt>
+              <dd>Ketelitian, penyelesaian masalah dan kerjasama semasa semakan kod.</dd>
+
+              <dt>Kelayakan atau sijil</dt>
+              <dd>Pengajian IT, Sains Komputer atau Kejuruteraan Perisian boleh menjadi asas. ISC2 CSSLP ialah contoh pensijilan lanjutan.</dd>
+
+              <dt>Contoh industri</dt>
+              <dd>Pembangunan perisian, fintech dan e-dagang.</dd>
+
+              <dt>Contoh laluan kerjaya</dt>
+              <dd>Junior Software Developer → Software Developer dengan tanggungjawab keselamatan → Senior Software Engineer.</dd>
+            </dl>
+            <p>
+              <a href="#rujukan-nist">NIST NICE</a> ·
+              <a href="#rujukan-csslp">ISC2 CSSLP</a>
+            </p>
+          </article>
+
+          <article class="jawatan">
+            <h3>Web Application Security Specialist</h3>
+            <dl>
+              <dt>Tugas utama</dt>
+              <dd>Menilai keselamatan aplikasi web, mendokumenkan risiko dan membantu pasukan pembangun membuat pembaikan.</dd>
+
+              <dt>Kemahiran teknikal</dt>
+              <dd>HTTP, keselamatan API, pengurusan sesi, kawalan akses dan penilaian aplikasi menggunakan OWASP ASVS.</dd>
+
+              <dt>Kemahiran profesional</dt>
+              <dd>Pemikiran analitik, penulisan laporan dan komunikasi dengan pembangun.</dd>
+
+              <dt>Kelayakan atau sijil</dt>
+              <dd>Pengajian IT, Sains Komputer atau Keselamatan Siber boleh menjadi asas. Pengalaman menyemak keselamatan aplikasi web juga relevan.</dd>
+
+              <dt>Contoh industri</dt>
+              <dd>Fintech, e-dagang dan perundingan keselamatan.</dd>
+
+              <dt>Contoh laluan kerjaya</dt>
+              <dd>Junior Security Analyst → Application Security Engineer → Senior Application Security Engineer.</dd>
+            </dl>
+            <p>
+              <a href="#rujukan-owasp">OWASP ASVS</a> ·
+              <a href="#rujukan-bybit">Iklan jawatan Bybit</a>
+            </p>
+          </article>
+
+          <article class="jawatan">
+            <h3>DevSecOps Engineer</h3>
+            <dl>
+              <dt>Tugas utama</dt>
+              <dd>Membina dan menyelenggara proses automatik untuk membina, menguji dan menerbitkan aplikasi, termasuk semakan keselamatan.</dd>
+
+              <dt>Kemahiran teknikal</dt>
+              <dd>Git, CI/CD, automasi, semakan kebergantungan perisian dan pengkomputeran awan.</dd>
+
+              <dt>Kemahiran profesional</dt>
+              <dd>Kerjasama antara pasukan, penyelesaian masalah dan dokumentasi proses.</dd>
+
+              <dt>Kelayakan atau sijil</dt>
+              <dd>Pengalaman dalam DevOps, automasi atau awan relevan. AWS Certified DevOps Engineer – Professional ialah contoh pensijilan lanjutan.</dd>
+
+              <dt>Contoh industri</dt>
+              <dd>Perbankan, perundingan IT dan perkhidmatan awan.</dd>
+
+              <dt>Contoh laluan kerjaya</dt>
+              <dd>Junior DevOps Engineer → DevSecOps Engineer → Senior DevSecOps Engineer.</dd>
+            </dl>
+            <p>
+              <a href="#rujukan-accenture">Iklan jawatan Accenture</a> ·
+              <a href="#rujukan-aws">Pensijilan AWS</a>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="kad" id="kerjaya-pilihan">
+        <h2>C. Kerjaya Pilihan dan Keselamatan Rangkaian</h2>
+        <h3>Secure Software Developer</h3>
+        <p>
+          Saya memilih kerjaya ini kerana saya minat membina fungsi aplikasi
+          web dan mahu mempelajari cara melindungi pengguna semasa
+          membangunkannya. Pengalaman menggunakan PHP dan MariaDB dalam
+          projek tahun akhir memberi saya asas untuk memahami bagaimana
+          aplikasi menerima permintaan dan mengurus data.
+        </p>
+        <p>
+          Keselamatan rangkaian terlibat apabila pelayar berkomunikasi dengan
+          pelayan. Apabila pelajar log masuk atau menghantar pendaftaran
+          acara, HTTPS digunakan untuk menyulitkan data dalam perjalanan
+          antara pelayar dengan pelayan.
+        </p>
+        <p>Dalam sistem pengurusan acara, tanggungjawab keselamatan boleh melibatkan:</p>
+        <ul>
+          <li><strong>Pengesahan identiti:</strong> Semak identiti pengguna semasa log masuk.</li>
+          <li><strong>Kawalan akses:</strong> Semak kebenaran pada pelayan sebelum menerima permintaan untuk mengubah acara.</li>
+          <li><strong>Pengujian keselamatan:</strong> Uji bahawa penganjur yang dibenarkan boleh mengubah acara dan bahawa akaun pelajar ditolak daripada fungsi tersebut.</li>
+        </ul>
+        <p><a href="#rujukan-owasp">Rujukan kawalan keselamatan aplikasi web</a></p>
+      </section>
+
+      <section class="kad" id="prospek">
+        <h2>D. Prospek Masa Depan</h2>
+
+        <h3>AI dalam Penulisan Kod</h3>
+        <p>
+          <strong>Kesan kepada kerjaya.</strong> Alat seperti GitHub Copilot
+          boleh mencadangkan kod. Pembangun perlu menyemak dan menguji cadangan
+          sebelum menggunakannya. Sebagai contoh, jika alat AI mencadangkan kod
+          untuk mengubah acara, pembangun perlu menyemak sama ada kod tersebut
+          mengesahkan kebenaran penganjur pada pelayan.
+        </p>
+        <p>
+          <strong>Kemahiran yang perlu dibina.</strong> Semakan kod secara
+          manual dan penulisan ujian untuk peranan pengguna yang berbeza.
+          <a href="#rujukan-copilot">Panduan GitHub Copilot</a>
+        </p>
+
+        <h3>Automasi Semakan Keselamatan</h3>
+        <p>
+          <strong>Kesan kepada kerjaya.</strong> Semakan boleh dijalankan secara
+          automatik apabila pembangun menghantar perubahan kod. Jika laporan
+          menandakan pustaka yang mempunyai kelemahan diketahui, pembangun perlu
+          semak sama ada aplikasi terjejas dan menguji kemas kini sebelum
+          versi baharu diterbitkan.
+        </p>
+        <p>
+          <strong>Kemahiran yang perlu dibina.</strong> Asas CI/CD, pembacaan
+          laporan semakan kebergantungan perisian dan ujian selepas kemas kini
+          pustaka. <a href="#rujukan-ssdf">Kerangka NIST SSDF</a>
+        </p>
+      </section>
+
+      <section class="kad" id="kemahiran">
+        <h2>E. Kemahiran Sedia Ada dan Jurang Kemahiran</h2>
+
+        <div class="jadual-bekas" role="region" aria-label="Jadual kemahiran" tabindex="0">
+          <table>
+            <caption>Penilaian kendiri untuk kerjaya Secure Software Developer</caption>
+            <thead>
+              <tr>
+                <th scope="col">Keperluan kerjaya</th>
+                <th scope="col">Tahap semasa</th>
+                <th scope="col">Bukti atau pengalaman</th>
+                <th scope="col">Jurang yang perlu diatasi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Pembangunan web dan pangkalan data</th>
+                <td>Asas praktikal melalui prototaip.</td>
+                <td>Menggunakan PHP dan MariaDB dalam projek pengurusan acara.</td>
+                <td>Belajar menyemak input dan menilai keselamatan fungsi di bahagian pelayan.</td>
+              </tr>
+              <tr>
+                <th scope="row">Penyelesaian masalah</th>
+                <td>Pernah menyelesaikan masalah dalam pembangunan web.</td>
+                <td>Mendiagnosis dan membaiki masalah sambungan aplikasi kepada pangkalan data.</td>
+                <td>Biasakan diri merekodkan punca, pembaikan dan hasil ujian selepas perubahan.</td>
+              </tr>
+              <tr>
+                <th scope="row">Kawalan akses mengikut peranan</th>
+                <td>Memahami pembahagian peranan pengguna dalam sistem.</td>
+                <td>Prototaip mempunyai bahagian pelajar dan penganjur.</td>
+                <td>Buktikan melalui ujian bahawa pelayan menolak permintaan daripada pengguna yang tiada kebenaran.</td>
+              </tr>
+              <tr>
+                <th scope="row">Automasi semakan keselamatan</th>
+                <td>Dalam peringkat pembelajaran.</td>
+                <td>Penggunaan GitHub untuk e-portfolio memberi asas kepada pengurusan fail projek.</td>
+                <td>Belajar menyediakan semakan automatik dan mentafsir laporan semakan kebergantungan.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="kad" id="pelan">
+        <h2>F. Pelan Pembangunan Kerjaya</h2>
+
+        <div class="jadual-bekas" role="region" aria-label="Jadual pelan pembangunan" tabindex="0">
+          <table>
+            <caption>Sasaran untuk empat bulan pertama</caption>
+            <thead>
+              <tr>
+                <th scope="col">Tempoh</th>
+                <th scope="col">Sasaran</th>
+                <th scope="col">Tindakan</th>
+                <th scope="col">Bukti yang disasarkan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Bulan 1</th>
+                <td>Mengukuhkan asas keselamatan web.</td>
+                <td>Ikuti satu kursus pengenalan keselamatan web dan gunakan OWASP ASVS untuk menyediakan senarai semak asas.</td>
+                <td>Nota kursus dan senarai semak yang merangkumi pengesahan identiti, kawalan akses dan HTTPS.</td>
+              </tr>
+              <tr>
+                <th scope="row">Bulan 2</th>
+                <td>Menguji kawalan akses pada satu fungsi.</td>
+                <td>Gunakan salinan prototaip sendiri untuk menguji fungsi ubah acara menggunakan akaun penganjur yang dibenarkan, akaun pelajar dan pengguna yang belum log masuk.</td>
+                <td>Jadual tiga kes ujian dengan hasil jangkaan dan hasil sebenar.</td>
+              </tr>
+              <tr>
+                <th scope="row">Bulan 3</th>
+                <td>Belajar semakan automatik.</td>
+                <td>Sediakan semakan kebergantungan dalam repositori latihan dan rekod cara membaca hasilnya.</td>
+                <td>Satu konfigurasi semakan dan satu contoh laporan dengan penjelasan tindakan susulan.</td>
+              </tr>
+              <tr>
+                <th scope="row">Bulan 4</th>
+                <td>Membina bukti portfolio dan mendapatkan maklum balas.</td>
+                <td>Dokumentasikan latihan keselamatan dalam GitHub, tambah ringkasan projek pada CV dan minta seorang pensyarah atau rakan menyemak penerangan projek.</td>
+                <td>README projek, CV yang dikemas kini dan satu penambahbaikan berdasarkan maklum balas.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Selepas membina pengalaman praktikal, saya akan menyemak syarat
+          ISC2 CSSLP untuk menentukan bila pensijilan itu sesuai dengan
+          perkembangan kerjaya saya.
+        </p>
+      </section>
+
+      <section class="kad" id="refleksi">
+        <h2>G. Refleksi Peribadi</h2>
+
+        <!-- Semak bahawa refleksi ini sepadan dengan pengalaman dan komitmen awak. -->
+        <p>
+          Kajian ini membantu saya memahami bahawa Secure Software Developer
+          perlu memikirkan cara menguji kawalan keselamatan seawal peringkat
+          pembangunan. Dalam konteks projek saya, saya kini lebih jelas
+          bahawa HTTPS melindungi data semasa penghantaran. Kawalan akses
+          pula menentukan sama ada pelayan boleh menerima tindakan daripada
+          pelajar atau penganjur.
+        </p>
+        <p>
+          Pengalaman membina prototaip dengan PHP dan MariaDB serta
+          menyelesaikan masalah sambungan pangkalan data boleh membantu
+          saya meneruskan pembelajaran ini. Jurang utama saya ialah
+          membuktikan melalui ujian bahawa peraturan akses berfungsi
+          untuk setiap peranan.
+        </p>
+        <p>
+          Tindakan pertama yang saya komited untuk ambil ialah memilih
+          fungsi ubah acara, menulis hasil jangkaan bagi setiap jenis
+          pengguna dan merekodkan hasil sebenar daripada ujian pada
+          salinan prototaip saya.
+        </p>
+      </section>
+
+      <section class="kad" id="bukti">
+        <h2>H. Bukti Sokongan dan Rujukan</h2>
+
+        <h3>Bukti projek sendiri</h3>
+        <p>
+          <strong>Student-Centric Event Management System.</strong> Prototaip
+          projek tahun akhir ini menggunakan PHP dan MariaDB serta menyediakan
+          bahagian pelajar dan penganjur. Modul tersebut berkait dengan
+          penilaian kemahiran pembangunan web dan perancangan ujian kawalan
+          akses dalam portfolio ini.
+        </p>
+
+        <!--
+          Tambah tangkapan skrin sebenar projek apabila fail gambar tersedia.
+          Simpan gambar sebagai images/fyp-sistem-acara.png, kemudian
+          tampal kod ini di bawah perenggan bukti projek:
+
+          <figure>
+            <img src="images/fyp-sistem-acara.png"
+                 alt="Paparan modul dalam prototaip sistem pengurusan acara"
+                 style="max-width: 100%; height: auto;">
+            <figcaption>Prototaip sistem pengurusan acara universiti.</figcaption>
+          </figure>
+        -->
+
+        <h3>Iklan jawatan</h3>
+        <ul>
+          <li id="rujukan-bybit">
+            <a href="https://job-boards.eu.greenhouse.io/bybit/jobs/4941261101">
+              Bybit — Senior Application Security Engineer
+            </a>
+            <br>Contoh tanggungjawab menyemak kod dan mendokumenkan risiko aplikasi.
+          </li>
+          <li id="rujukan-accenture">
+            <a href="https://www.accenture.com/my-en/careers/jobdetails?id=14879424_en">
+              Accenture Malaysia — DevSecOps Engineer
+            </a>
+            <br>Contoh tanggungjawab mengendalikan CI/CD dan semakan keselamatan automatik.
+          </li>
+        </ul>
+
+        <h3>Panduan profesional dan pensijilan</h3>
+        <ul>
+          <li id="rujukan-nist">
+            <a href="https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center/resources/occupations-jobs-and-work">
+              NIST NICE — Occupations, Jobs, and Work Roles
+            </a>
+          </li>
+          <li id="rujukan-owasp">
+            <a href="https://owasp.org/projects/asvs/">
+              OWASP — Application Security Verification Standard
+            </a>
+          </li>
+          <li id="rujukan-ssdf">
+            <a href="https://csrc.nist.gov/pubs/sp/800/218/final">
+              NIST — Secure Software Development Framework
+            </a>
+          </li>
+          <li id="rujukan-copilot">
+            <a href="https://docs.github.com/en/copilot/responsible-use/inline-suggestions">
+              GitHub Docs — GitHub Copilot Inline Suggestions
+            </a>
+          </li>
+          <li id="rujukan-csslp">
+            <a href="https://www.isc2.org/certifications/csslp">
+              ISC2 — Certified Secure Software Lifecycle Professional
+            </a>
+          </li>
+          <li id="rujukan-aws">
+            <a href="https://aws.amazon.com/certification/certified-devops-engineer-professional/">
+              AWS Certified DevOps Engineer – Professional
+            </a>
+          </li>
+        </ul>
+      </section>
     </div>
-  </header>
-
-  <nav class="container" aria-label="Bahagian portfolio">
-    <ul class="menu">
-      <li><a href="#profil">Profil</a></li>
-      <li><a href="#kerjaya">Penerokaan Kerjaya</a></li>
-      <li><a href="#kerjaya-pilihan">Kerjaya Pilihan</a></li>
-      <li><a href="#prospek">Prospek Masa Depan</a></li>
-      <li><a href="#kemahiran">Kemahiran</a></li>
-      <li><a href="#pelan">Pelan Pembangunan</a></li>
-      <li><a href="#refleksi">Refleksi</a></li>
-      <li><a href="#bukti">Bukti dan Rujukan</a></li>
-    </ul>
-  </nav>
-
-  <main class="container bahagian">
-    <section class="kad" id="profil">
-      <h2>A. Latar Belakang Akademik dan Minat</h2>
-      <!-- Tukar teks dalam kurungan kepada nama rasmi program pengajian. -->
-      <p>
-        Saya Adam, pelajar dalam program [nama rasmi program pengajian].
-        Untuk projek tahun akhir, saya membangunkan sistem web pengurusan
-        acara universiti yang mencadangkan acara berdasarkan minat, program
-        pengajian, masa lapang dan pilihan lokasi pelajar.
-      </p>
-      <p>
-        Saya berminat dengan kerja yang melibatkan pembangunan sistem web,
-        pangkalan data dan penyelesaian masalah. Melalui projek ini, saya
-        mendapat pengalaman menggunakan PHP dan MariaDB. Saya juga
-        menggunakan kemahiran penyelesaian masalah apabila menyemak punca
-        kegagalan sambungan pangkalan data semasa membina prototaip.
-      </p>
-      <p>
-        Hala tuju awal saya ialah pembangunan perisian dengan tumpuan
-        pada keselamatan aplikasi web. Saya ingin memahami cara membina
-        fungsi yang berguna sambil menjaga akses dan data pengguna.
-      </p>
-    </section>
-
-    <section class="kad" id="kerjaya">
-      <h2>B. Penerokaan Kerjaya</h2>
-      <p>
-        Saya membandingkan tiga kerjaya berdasarkan tugas, kemahiran
-        dan peluang pembangunan kerjaya.
-      </p>
-
-      <div class="grid-kerjaya">
-        <article class="jawatan">
-          <h3>Secure Software Developer</h3>
-          <dl>
-            <dt>Tugas utama</dt>
-            <dd>Membina fungsi aplikasi dengan kawalan keselamatan, menyemak kod dan membaiki kelemahan yang dikenal pasti.</dd>
-
-            <dt>Kemahiran teknikal</dt>
-            <dd>Pengaturcaraan, penulisan kod selamat, kawalan akses dan ujian perisian.</dd>
-
-            <dt>Kemahiran profesional</dt>
-            <dd>Ketelitian, penyelesaian masalah dan kerjasama semasa semakan kod.</dd>
-
-            <dt>Kelayakan atau sijil</dt>
-            <dd>Pengajian IT, Sains Komputer atau Kejuruteraan Perisian boleh menjadi asas. ISC2 CSSLP ialah contoh pensijilan lanjutan.</dd>
-
-            <dt>Contoh industri</dt>
-            <dd>Pembangunan perisian, fintech dan e-dagang.</dd>
-
-            <dt>Contoh laluan kerjaya</dt>
-            <dd>Junior Software Developer → Software Developer dengan tanggungjawab keselamatan → Senior Software Engineer.</dd>
-          </dl>
-          <p><a href="#rujukan-nist">NIST NICE</a> · <a href="#rujukan-csslp">ISC2 CSSLP</a></p>
-        </article>
-
-        <article class="jawatan">
-          <h3>Web Application Security Specialist</h3>
-          <dl>
-            <dt>Tugas utama</dt>
-            <dd>Menilai keselamatan aplikasi web, mendokumenkan risiko dan membantu pasukan pembangun membuat pembaikan.</dd>
-
-            <dt>Kemahiran teknikal</dt>
-            <dd>HTTP, keselamatan API, pengurusan sesi, kawalan akses dan penilaian aplikasi menggunakan OWASP ASVS.</dd>
-
-            <dt>Kemahiran profesional</dt>
-            <dd>Pemikiran analitik, penulisan laporan dan komunikasi dengan pembangun.</dd>
-
-            <dt>Kelayakan atau sijil</dt>
-            <dd>Pengajian IT, Sains Komputer atau Keselamatan Siber boleh menjadi asas. Pengalaman menyemak keselamatan aplikasi web juga relevan.</dd>
-
-            <dt>Contoh industri</dt>
-            <dd>Fintech, e-dagang dan perundingan keselamatan.</dd>
-
-            <dt>Contoh laluan kerjaya</dt>
-            <dd>Junior Security Analyst → Application Security Engineer → Senior Application Security Engineer.</dd>
-          </dl>
-          <p><a href="#rujukan-owasp">OWASP ASVS</a> · <a href="#rujukan-bybit">Iklan jawatan Bybit</a></p>
-        </article>
-
-        <article class="jawatan">
-          <h3>DevSecOps Engineer</h3>
-          <dl>
-            <dt>Tugas utama</dt>
-            <dd>Membina dan menyelenggara proses automatik untuk membina, menguji dan menerbitkan aplikasi, termasuk semakan keselamatan.</dd>
-
-            <dt>Kemahiran teknikal</dt>
-            <dd>Git, CI/CD, automasi, semakan kebergantungan perisian dan pengkomputeran awan.</dd>
-
-            <dt>Kemahiran profesional</dt>
-            <dd>Kerjasama antara pasukan, penyelesaian masalah dan dokumentasi proses.</dd>
-
-            <dt>Kelayakan atau sijil</dt>
-            <dd>Pengalaman dalam DevOps, automasi atau awan relevan. AWS Certified DevOps Engineer – Professional ialah contoh pensijilan lanjutan.</dd>
-
-            <dt>Contoh industri</dt>
-            <dd>Perbankan, perundingan IT dan perkhidmatan awan.</dd>
-
-            <dt>Contoh laluan kerjaya</dt>
-            <dd>Junior DevOps Engineer → DevSecOps Engineer → Senior DevSecOps Engineer.</dd>
-          </dl>
-          <p><a href="#rujukan-accenture">Iklan jawatan Accenture</a> · <a href="#rujukan-aws">Pensijilan AWS</a></p>
-        </article>
-      </div>
-    </section>
-
-    <section class="kad" id="kerjaya-pilihan">
-      <h2>C. Kerjaya Pilihan dan Keselamatan Rangkaian</h2>
-      <h3>Secure Software Developer</h3>
-      <p>
-        Saya memilih kerjaya ini kerana saya minat membina fungsi aplikasi
-        web dan mahu mempelajari cara melindungi pengguna semasa
-        membangunkannya. Pengalaman menggunakan PHP dan MariaDB dalam
-        projek tahun akhir memberi saya asas untuk memahami bagaimana
-        aplikasi menerima permintaan dan mengurus data.
-      </p>
-      <p>
-        Keselamatan rangkaian terlibat apabila pelayar berkomunikasi dengan
-        pelayan. Apabila pelajar log masuk atau menghantar pendaftaran
-        acara, HTTPS digunakan untuk menyulitkan data dalam perjalanan
-        antara pelayar dengan pelayan.
-      </p>
-      <p>Dalam sistem pengurusan acara, tanggungjawab keselamatan boleh melibatkan:</p>
-      <ul>
-        <li><strong>Pengesahan identiti:</strong> Semak identiti pengguna semasa log masuk.</li>
-        <li><strong>Kawalan akses:</strong> Semak kebenaran pada pelayan sebelum menerima permintaan untuk mengubah acara.</li>
-        <li><strong>Pengujian keselamatan:</strong> Uji bahawa penganjur yang dibenarkan boleh mengubah acara dan bahawa akaun pelajar ditolak daripada fungsi tersebut.</li>
-      </ul>
-      <p><a href="#rujukan-owasp">Rujukan kawalan keselamatan aplikasi web</a></p>
-    </section>
-
-    <section class="kad" id="prospek">
-      <h2>D. Prospek Masa Depan</h2>
-
-      <h3>AI dalam Penulisan Kod</h3>
-      <p>
-        <strong>Kesan kepada kerjaya.</strong> Alat seperti GitHub Copilot
-        boleh mencadangkan kod. Pembangun perlu menyemak dan menguji cadangan
-        sebelum menggunakannya. Sebagai contoh, jika alat AI mencadangkan kod
-        untuk mengubah acara, pembangun perlu menyemak sama ada kod tersebut
-        mengesahkan kebenaran penganjur pada pelayan.
-      </p>
-      <p>
-        <strong>Kemahiran yang perlu dibina.</strong> Semakan kod secara
-        manual dan penulisan ujian untuk peranan pengguna yang berbeza.
-        <a href="#rujukan-copilot">Panduan GitHub Copilot</a>
-      </p>
-
-      <h3>Automasi Semakan Keselamatan</h3>
-      <p>
-        <strong>Kesan kepada kerjaya.</strong> Semakan boleh dijalankan secara
-        automatik apabila pembangun menghantar perubahan kod. Jika laporan
-        menandakan pustaka yang mempunyai kelemahan diketahui, pembangun perlu
-        semak sama ada aplikasi terjejas dan menguji kemas kini sebelum
-        versi baharu diterbitkan.
-      </p>
-      <p>
-        <strong>Kemahiran yang perlu dibina.</strong> Asas CI/CD, pembacaan
-        laporan semakan kebergantungan perisian dan ujian selepas kemas kini
-        pustaka. <a href="#rujukan-ssdf">Kerangka NIST SSDF</a>
-      </p>
-    </section>
-
-    <section class="kad" id="kemahiran">
-      <h2>E. Kemahiran Sedia Ada dan Jurang Kemahiran</h2>
-      <div class="jadual-bekas" role="region" aria-label="Jadual kemahiran" tabindex="0">
-        <table>
-          <caption>Penilaian kendiri untuk kerjaya Secure Software Developer</caption>
-          <thead>
-            <tr>
-              <th scope="col">Keperluan kerjaya</th>
-              <th scope="col">Tahap semasa</th>
-              <th scope="col">Bukti atau pengalaman</th>
-              <th scope="col">Jurang yang perlu diatasi</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Pembangunan web dan pangkalan data</th>
-              <td>Asas praktikal melalui prototaip.</td>
-              <td>Menggunakan PHP dan MariaDB dalam projek pengurusan acara.</td>
-              <td>Belajar menyemak input dan menilai keselamatan fungsi di bahagian pelayan.</td>
-            </tr>
-            <tr>
-              <th scope="row">Penyelesaian masalah</th>
-              <td>Pernah menyelesaikan masalah dalam pembangunan web.</td>
-              <td>Mendiagnosis dan membaiki masalah sambungan aplikasi kepada pangkalan data.</td>
-              <td>Biasakan diri merekodkan punca, pembaikan dan hasil ujian selepas perubahan.</td>
-            </tr>
-            <tr>
-              <th scope="row">Kawalan akses mengikut peranan</th>
-              <td>Memahami pembahagian peranan pengguna dalam sistem.</td>
-              <td>Prototaip mempunyai bahagian pelajar dan penganjur.</td>
-              <td>Buktikan melalui ujian bahawa pelayan menolak permintaan daripada pengguna yang tiada kebenaran.</td>
-            </tr>
-            <tr>
-              <th scope="row">Automasi semakan keselamatan</th>
-              <td>Dalam peringkat pembelajaran.</td>
-              <td>Penggunaan GitHub untuk e-portfolio memberi asas kepada pengurusan fail projek.</td>
-              <td>Belajar menyediakan semakan automatik dan mentafsir laporan semakan kebergantungan.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="kad" id="pelan">
-      <h2>F. Pelan Pembangunan Kerjaya</h2>
-      <div class="jadual-bekas" role="region" aria-label="Jadual pelan pembangunan" tabindex="0">
-        <table>
-          <caption>Sasaran untuk empat bulan pertama</caption>
-          <thead>
-            <tr>
-              <th scope="col">Tempoh</th>
-              <th scope="col">Sasaran</th>
-              <th scope="col">Tindakan</th>
-              <th scope="col">Bukti yang disasarkan</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Bulan 1</th>
-              <td>Mengukuhkan asas keselamatan web.</td>
-              <td>Ikuti satu kursus pengenalan keselamatan web dan gunakan OWASP ASVS untuk menyediakan senarai semak asas.</td>
-              <td>Nota kursus dan senarai semak yang merangkumi pengesahan identiti, kawalan akses dan HTTPS.</td>
-            </tr>
-            <tr>
-              <th scope="row">Bulan 2</th>
-              <td>Menguji kawalan akses pada satu fungsi.</td>
-              <td>Gunakan salinan prototaip sendiri untuk menguji fungsi ubah acara menggunakan akaun penganjur yang dibenarkan, akaun pelajar dan pengguna yang belum log masuk.</td>
-              <td>Jadual tiga kes ujian dengan hasil jangkaan dan hasil sebenar.</td>
-            </tr>
-            <tr>
-              <th scope="row">Bulan 3</th>
-              <td>Belajar semakan automatik.</td>
-              <td>Sediakan semakan kebergantungan dalam repositori latihan dan rekod cara membaca hasilnya.</td>
-              <td>Satu konfigurasi semakan dan satu contoh laporan dengan penjelasan tindakan susulan.</td>
-            </tr>
-            <tr>
-              <th scope="row">Bulan 4</th>
-              <td>Membina bukti portfolio dan mendapatkan maklum balas.</td>
-              <td>Dokumentasikan latihan keselamatan dalam GitHub, tambah ringkasan projek pada CV dan minta seorang pensyarah atau rakan menyemak penerangan projek.</td>
-              <td>README projek, CV yang dikemas kini dan satu penambahbaikan berdasarkan maklum balas.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p>
-        Selepas membina pengalaman praktikal, saya akan menyemak syarat
-        ISC2 CSSLP untuk menentukan bila pensijilan itu sesuai dengan
-        perkembangan kerjaya saya.
-      </p>
-    </section>
-
-    <section class="kad" id="refleksi">
-      <h2>G. Refleksi Peribadi</h2>
-      <!-- Semak bahawa refleksi ini sepadan dengan pengalaman dan komitmen awak. -->
-      <p>
-        Kajian ini membantu saya memahami bahawa Secure Software Developer
-        perlu memikirkan cara menguji kawalan keselamatan seawal peringkat
-        pembangunan. Dalam konteks projek saya, saya kini lebih jelas
-        bahawa HTTPS melindungi data semasa penghantaran. Kawalan akses
-        pula menentukan sama ada pelayan boleh menerima tindakan daripada
-        pelajar atau penganjur.
-      </p>
-      <p>
-        Pengalaman membina prototaip dengan PHP dan MariaDB serta
-        menyelesaikan masalah sambungan pangkalan data boleh membantu
-        saya meneruskan pembelajaran ini. Jurang utama saya ialah
-        membuktikan melalui ujian bahawa peraturan akses berfungsi
-        untuk setiap peranan.
-      </p>
-      <p>
-        Tindakan pertama yang saya komited untuk ambil ialah memilih
-        fungsi ubah acara, menulis hasil jangkaan bagi setiap jenis
-        pengguna dan merekodkan hasil sebenar daripada ujian pada
-        salinan prototaip saya.
-      </p>
-    </section>
-
-    <section class="kad" id="bukti">
-      <h2>H. Bukti Sokongan dan Rujukan</h2>
-
-      <h3>Bukti projek sendiri</h3>
-      <p>
-        <strong>Student-Centric Event Management System.</strong> Prototaip
-        projek tahun akhir ini menggunakan PHP dan MariaDB serta menyediakan
-        bahagian pelajar dan penganjur. Modul tersebut berkait dengan
-        penilaian kemahiran pembangunan web dan perancangan ujian kawalan
-        akses dalam portfolio ini.
-      </p>
-
-      <!--
-        Tambah tangkapan skrin sebenar projek apabila fail gambar tersedia.
-        Simpan gambar sebagai images/fyp-sistem-acara.png, kemudian
-        tampal kod ini di bawah perenggan bukti projek:
-
-        <figure>
-          <img src="images/fyp-sistem-acara.png"
-               alt="Paparan modul dalam prototaip sistem pengurusan acara"
-               style="max-width: 100%; height: auto;">
-          <figcaption>Prototaip sistem pengurusan acara universiti.</figcaption>
-        </figure>
-      -->
-
-      <h3>Iklan jawatan</h3>
-      <ul>
-        <li id="rujukan-bybit">
-          <a href="https://job-boards.eu.greenhouse.io/bybit/jobs/4941261101">
-            Bybit — Senior Application Security Engineer
-          </a>
-          <br>Contoh tanggungjawab menyemak kod dan mendokumenkan risiko aplikasi.
-        </li>
-        <li id="rujukan-accenture">
-          <a href="https://www.accenture.com/my-en/careers/jobdetails?id=14879424_en">
-            Accenture Malaysia — DevSecOps Engineer
-          </a>
-          <br>Contoh tanggungjawab mengendalikan CI/CD dan semakan keselamatan automatik.
-        </li>
-      </ul>
-
-      <h3>Panduan profesional dan pensijilan</h3>
-      <ul>
-        <li id="rujukan-nist">
-          <a href="https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center/resources/occupations-jobs-and-work">
-            NIST NICE — Occupations, Jobs, and Work Roles
-          </a>
-        </li>
-        <li id="rujukan-owasp">
-          <a href="https://owasp.org/projects/asvs/">OWASP — Application Security Verification Standard</a>
-        </li>
-        <li id="rujukan-ssdf">
-          <a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST — Secure Software Development Framework</a>
-        </li>
-        <li id="rujukan-copilot">
-          <a href="https://docs.github.com/en/copilot/responsible-use/inline-suggestions">
-            GitHub Docs — GitHub Copilot Inline Suggestions
-          </a>
-        </li>
-        <li id="rujukan-csslp">
-          <a href="https://www.isc2.org/certifications/csslp">ISC2 — Certified Secure Software Lifecycle Professional</a>
-        </li>
-        <li id="rujukan-aws">
-          <a href="https://aws.amazon.com/certification/certified-devops-engineer-professional/">
-            AWS Certified DevOps Engineer – Professional
-          </a>
-        </li>
-      </ul>
-    </section>
   </main>
 
-  <footer>
-    <div class="container">
-      <a href="#utama">Kembali ke atas ↑</a>
-    </div>
-  </footer>
+  <script>
+    const home = document.getElementById('utama');
+    const content = document.getElementById('kandungan');
+    const sections = Array.from(content.children);
+    const menu = document.getElementById('pilihan-bahagian');
+    const menuLinks = menu.querySelectorAll('a');
+
+    function showSection(moveFocus) {
+      const target = document.getElementById(location.hash.slice(1));
+      const active = target && content.contains(target)
+        ? target.closest('.kad')
+        : home;
+
+      home.hidden = active !== home;
+      content.hidden = active === home;
+
+      for (const section of sections) {
+        section.hidden = section !== active;
+      }
+
+      for (const link of menuLinks) {
+        if (link.hash === '#' + active.id) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      }
+
+      if (moveFocus) {
+        const destination = target && active.contains(target) ? target : active;
+        const focusTarget = destination === active
+          ? active.querySelector('h1, h2')
+          : destination;
+
+        focusTarget.tabIndex = -1;
+        focusTarget.focus({ preventScroll: true });
+
+        if (destination === active) {
+          window.scrollTo(0, 0);
+        } else {
+          destination.scrollIntoView({ block: 'start' });
+        }
+      }
+    }
+
+    menu.addEventListener('click', (event) => {
+      const link = event.target.closest('a');
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+        return;
+      }
+
+      menu.open = false;
+      if (link.hash === location.hash) {
+        showSection(true);
+      }
+    });
+
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!menu.contains(event.target)) {
+        menu.open = false;
+      }
+    });
+
+    window.addEventListener('hashchange', () => showSection(true));
+    showSection(Boolean(location.hash));
+  </script>
 </body>
 </html>
