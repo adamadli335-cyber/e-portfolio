@@ -251,6 +251,17 @@
     li + li {
       margin-top: 0.35rem;
     }
+
+    .gambar-pengajian {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: var(--putih);
+      border: 1px solid var(--garisan);
+      border-radius: 0.6rem;
+      margin-bottom: 1rem;
+    }
   </style>
 </head>
 
@@ -290,28 +301,71 @@
 
     <div class="container bahagian" id="kandungan">
       <section class="kad" id="profil">
-        <h2>Academic Backgroun and Interest</h2>
+  <h2>A. Latar Belakang Akademik dan Minat</h2>
 
-        <!-- Isikan nama rasmi program pengajian awak di sini. -->
-        <p>
-          Saya Adam, pelajar dalam program .
-          Untuk projek tahun akhir, saya membangunkan sistem web pengurusan
-          acara universiti yang mencadangkan acara berdasarkan minat, program
-          pengajian, masa lapang dan pilihan lokasi pelajar.
-        </p>
-        <p>
-          Saya berminat dengan kerja yang melibatkan pembangunan sistem web,
-          pangkalan data dan penyelesaian masalah. Melalui projek ini, saya
-          mendapat pengalaman menggunakan PHP dan MariaDB. Saya juga
-          menggunakan kemahiran penyelesaian masalah apabila menyemak punca
-          kegagalan sambungan pangkalan data semasa membina prototaip.
-        </p>
-        <p>
-          Hala tuju awal saya ialah pembangunan perisian dengan tumpuan
-          pada keselamatan aplikasi web. Saya ingin memahami cara membina
-          fungsi yang berguna sambil menjaga akses dan data pengguna.
-        </p>
-      </section>
+  <div class="grid-kerjaya">
+    <article class="jawatan">
+      <img class="gambar-pengajian"
+           src="images/sekolah-menengah.jpg"
+           alt="Gambar semasa pengajian di SMK Chukai">
+      <h3>1. Sekolah Menengah</h3>
+      <p><strong>SMK Chukai, Kemaman · 2017</strong></p>
+      <p>
+        Saya memulakan Tingkatan 1 di SMK Chukai dan dilantik sebagai
+        pengawas perpustakaan.
+      </p>
+    </article>
+
+    <article class="jawatan">
+      <img class="gambar-pengajian"
+           src="images/tahfiz.jpg"
+           alt="Gambar berkaitan pengajian tahfiz">
+      <h3>2. Pengajian Tahfiz</h3>
+      <p><strong>[Nama institusi tahfiz] · Bermula 2018</strong></p>
+      <p>
+        Saya mengikuti pengajian tahfiz dan menamatkan hafazan pada awal
+        tahun 2020. Selepas itu, saya meneruskan pengajian sebagai
+        persediaan untuk syahadah.
+      </p>
+    </article>
+
+    <article class="jawatan">
+      <img class="gambar-pengajian"
+           src="images/spm.jpg"
+           alt="Gambar berkaitan pengajian SPM">
+      <h3>3. Sijil Pelajaran Malaysia (SPM)</h3>
+      <p><strong>[Nama sekolah atau pusat pengajian] · [Tahun]</strong></p>
+      <p>
+        Selepas pengajian tahfiz, saya meneruskan laluan akademik dengan
+        membuat persediaan untuk SPM.
+      </p>
+    </article>
+
+    <article class="jawatan">
+      <img class="gambar-pengajian"
+           src="images/pengajian-semasa.jpg"
+           alt="Gambar berkaitan pengajian semasa di universiti">
+      <h3>4. Pengajian Semasa</h3>
+      <p><strong>[Nama rasmi program] · [Nama universiti]</strong></p>
+      <p>
+        Untuk projek tahun akhir, saya membangunkan sistem pengurusan acara
+        universiti yang mencadangkan acara berdasarkan minat, program
+        pengajian, masa lapang dan pilihan lokasi pelajar.
+      </p>
+    </article>
+  </div>
+
+  <h3>Minat dan Hala Tuju Kerjaya</h3>
+  <p>
+    Saya berminat dalam pembangunan sistem web dan pengurusan pangkalan
+    data. Melalui projek tahun akhir, saya mendapat pengalaman menggunakan
+    PHP dan MariaDB serta menyelesaikan masalah sambungan pangkalan data.
+  </p>
+  <p>
+    Hala tuju awal saya ialah menjadi Secure Software Developer. Saya ingin
+    belajar cara membina aplikasi web yang menjaga akses dan data pengguna.
+  </p>
+</section>
 
       <section class="kad" id="kerjaya">
         <h2>B. Penerokaan Kerjaya</h2>
