@@ -420,6 +420,25 @@
       grid-template-columns: 1fr;
     }
   }
+
+  .hero-side {
+  width: min(100%, 23rem);
+}
+
+.hero-side .hero-photo,
+.hero-side .hero-study {
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 1fr) 23rem;
+  }
+
+  .hero-side .hero-study > div:first-child dd {
+    white-space: nowrap;
+  }
+}
 </style>
   </style>
 </head>
