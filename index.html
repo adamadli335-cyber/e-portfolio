@@ -6,414 +6,421 @@
   <title>E-Portfolio Adam | CSA30203</title>
 
   <style>
-    :root {
-      --putih: #ffffff;
-      --biru-pucat: #edf6ff;
-      --biru-cerah: #ceeaff;
-      --biru: #1b5bbd;
-      --teks: #102d52;
-      --teks-sekunder: #35516e;
-      --garisan: #c5daef;
-      --tinggi-header: 4.5rem;
-    }
+  :root {
+    --putih: #ffffff;
+    --hitam: #171717;
+    --ungu-gelap: #321453;
+    --ungu: #5b219e;
+    --ungu-cerah: #e4d2ff;
+    --ungu-pucat: #f3ebff;
+    --teks-sekunder: #403747;
+    --garisan: #d6c0ee;
+    --tinggi-header: 4.5rem;
+  }
 
-    * {
-      box-sizing: border-box;
-    }
+  * {
+    box-sizing: border-box;
+  }
 
-    body {
-      margin: 0;
-      background: var(--biru-pucat);
-      color: var(--teks);
-      font: 1rem/1.65 system-ui, sans-serif;
-    }
+  body {
+    margin: 0;
+    background: var(--ungu-pucat);
+    color: var(--hitam);
+    font: 1rem/1.65 system-ui, sans-serif;
+  }
 
-    [hidden] {
-      display: none !important;
-    }
+  [hidden] {
+    display: none !important;
+  }
 
-    .container {
-      width: min(calc(100% - 2rem), 1120px);
-      margin-inline: auto;
-    }
+  .container {
+    width: min(calc(100% - 2rem), 1120px);
+    margin-inline: auto;
+  }
 
-    a {
-      color: var(--biru);
-      text-underline-offset: 0.18em;
-    }
+  a {
+    color: var(--ungu);
+    text-underline-offset: 0.18em;
+  }
 
-    a:focus-visible,
-    summary:focus-visible,
-    .jadual-bekas:focus-visible {
-      outline: 3px solid var(--biru);
-      outline-offset: 3px;
-    }
+  a:focus-visible,
+  summary:focus-visible,
+  .jadual-bekas:focus-visible {
+    outline: 3px solid var(--ungu);
+    outline-offset: 3px;
+  }
 
-    [id] {
-      scroll-margin-top: calc(var(--tinggi-header) + 1rem);
-    }
+  [id] {
+    scroll-margin-top: calc(var(--tinggi-header) + 1rem);
+  }
 
-    .header {
-      position: sticky;
-      z-index: 1;
-      top: 0;
-      background: var(--putih);
-      border-bottom: 1px solid var(--garisan);
-    }
+  .header {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    background: var(--ungu-gelap);
+    border-bottom: 1px solid var(--ungu);
+  }
 
-    .bar-atas {
-      display: flex;
-      min-height: var(--tinggi-header);
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
+  .bar-atas {
+    display: flex;
+    min-height: var(--tinggi-header);
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
 
-    .logo {
-      color: var(--teks);
-      font-weight: 750;
-      text-decoration: none;
-    }
+  .logo {
+    color: var(--putih);
+    font-weight: 750;
+    text-decoration: none;
+  }
 
-    .pilihan {
-      position: relative;
-    }
+  .header .logo:focus-visible,
+  .header summary:focus-visible {
+    outline-color: var(--ungu-cerah);
+  }
 
-    .pilihan summary {
-      padding: 0.45rem 0.85rem;
-      border: 1px solid var(--garisan);
-      border-radius: 0.65rem;
-      background: var(--biru-pucat);
-      color: var(--biru);
-      font-weight: 700;
-      cursor: pointer;
-    }
+  .pilihan {
+    position: relative;
+  }
 
-    .menu {
-      position: absolute;
-      inset-block-start: calc(100% + 0.5rem);
-      inset-inline-end: 0;
-      width: min(17rem, calc(100vw - 2rem));
-      max-height: calc(100dvh - 5rem);
-      overflow-y: auto;
-      margin: 0;
-      padding: 0.4rem;
-      border: 1px solid var(--garisan);
-      border-radius: 0.8rem;
-      background: var(--putih);
-      box-shadow: 0 12px 32px #163c6622;
-      list-style: none;
-    }
+  .pilihan summary {
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--ungu-cerah);
+    border-radius: 0.65rem;
+    background: var(--ungu-cerah);
+    color: var(--ungu-gelap);
+    font-weight: 700;
+    cursor: pointer;
+  }
 
-    .menu a {
-      display: block;
-      padding: 0.45rem 0.65rem;
-      border-radius: 0.4rem;
-      color: var(--teks);
-      text-decoration: none;
-    }
+  .menu {
+    position: absolute;
+    inset-block-start: calc(100% + 0.5rem);
+    inset-inline-end: 0;
+    width: min(17rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
+    margin: 0;
+    padding: 0.4rem;
+    border: 1px solid var(--garisan);
+    border-radius: 0.8rem;
+    background: var(--putih);
+    box-shadow: 0 12px 32px #32145333;
+    list-style: none;
+  }
 
-    .menu a:hover,
-    .menu a[aria-current="page"] {
-      background: var(--biru-cerah);
-    }
+  .menu a {
+    display: block;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.4rem;
+    color: var(--hitam);
+    text-decoration: none;
+  }
 
-    .hero {
-      display: grid;
-      min-height: calc(100vh - var(--tinggi-header) - 1px);
-      min-height: calc(100svh - var(--tinggi-header) - 1px);
-      align-items: center;
-      padding-block: 3rem;
-      background: radial-gradient(ellipse at 18% 18%, #c5e8ff, transparent 58%),
-                  linear-gradient(145deg, #e9f6ff, #f8fbff 68%, #dbeeff);
-    }
+  .menu a:hover,
+  .menu a[aria-current="page"] {
+    background: var(--ungu-cerah);
+    color: var(--ungu-gelap);
+  }
 
+  .hero {
+    display: grid;
+    min-height: calc(100vh - var(--tinggi-header) - 1px);
+    min-height: calc(100svh - var(--tinggi-header) - 1px);
+    align-items: center;
+    padding-block: 3rem;
+    background:
+      radial-gradient(ellipse at 18% 18%, var(--ungu-cerah), transparent 58%),
+      linear-gradient(145deg, var(--ungu-pucat), var(--putih) 68%, #eee0ff);
+  }
+
+  .hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    align-items: end;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .hero-course {
+    margin: 0 0 1.1rem;
+    color: var(--ungu);
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  .hero h1 {
+    max-width: 13ch;
+    margin: 0;
+    font-size: clamp(2.8rem, 7.4vw, 6.65rem);
+    font-weight: 760;
+    line-height: 1.04;
+    letter-spacing: -0.06em;
+    text-wrap: balance;
+  }
+
+  .hero h1 span,
+  h3 {
+    color: var(--ungu);
+  }
+
+  .hero-role {
+    margin: 1rem 0 0;
+    color: var(--hitam);
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 700;
+  }
+
+  .hero-description {
+    max-width: 58ch;
+    margin: 0.8rem 0 0;
+    color: var(--teks-sekunder);
+    font-size: 1.05rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.7rem;
+  }
+
+  .hero-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.72rem 1rem;
+    border: 1px solid var(--ungu);
+    border-radius: 0.55rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .hero-primary {
+    background: var(--ungu);
+    color: var(--putih);
+  }
+
+  .hero-primary:hover {
+    background: var(--ungu-gelap);
+  }
+
+  .hero-secondary {
+    background: var(--putih);
+    color: var(--ungu);
+  }
+
+  .hero-secondary:hover {
+    background: var(--ungu-pucat);
+  }
+
+  .hero-study {
+    margin: 0;
+    padding: clamp(1.2rem, 4vw, 2.2rem);
+    border: 1px solid var(--garisan);
+    border-radius: 1.4rem 1.4rem 0.35rem 1.4rem;
+    background: var(--putih);
+    box-shadow: 0 18px 45px #32145315;
+  }
+
+  .hero-study div + div {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--garisan);
+  }
+
+  .hero-study dt {
+    margin: 0;
+    color: var(--ungu);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .hero-study dd {
+    margin: 0.2rem 0 0;
+    color: var(--hitam);
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    font-weight: 720;
+    line-height: 1.3;
+  }
+
+  .hero-study dd span {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--teks-sekunder);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .hero-side {
+    display: grid;
+    justify-items: center;
+    justify-self: center;
+    gap: 0.8rem;
+    width: min(100%, 16.5rem);
+  }
+
+  .hero-side .hero-photo,
+  .hero-side .hero-study {
+    width: 100%;
+  }
+
+  .hero-photo {
+    display: block;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 30%;
+    border: 1px solid var(--garisan);
+    border-radius: 1rem;
+    box-shadow: 0 12px 30px #32145326;
+  }
+
+  .hero-side .hero-study {
+    padding: 0.85rem 1rem;
+    border-radius: 0.9rem;
+  }
+
+  .hero-side .hero-study div + div {
+    margin-top: 0.55rem;
+    padding-top: 0.55rem;
+  }
+
+  .hero-side .hero-study dt {
+    font-size: 0.75rem;
+  }
+
+  .hero-side .hero-study dd {
+    font-size: 1rem;
+  }
+
+  .hero-side .hero-study dd span {
+    font-size: 0.84rem;
+  }
+
+  h2,
+  h3 {
+    line-height: 1.25;
+  }
+
+  h2 {
+    margin-top: 0;
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+  }
+
+  h3 {
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  .kad p,
+  .kad li,
+  td,
+  dd {
+    color: var(--teks-sekunder);
+  }
+
+  strong,
+  th,
+  dt {
+    color: var(--hitam);
+  }
+
+  li + li {
+    margin-top: 0.35rem;
+  }
+
+  .bahagian {
+    display: grid;
+    gap: 1rem;
+    padding-block: clamp(1.25rem, 5vw, 3rem);
+  }
+
+  .kad {
+    min-width: 0;
+    padding: clamp(1rem, 4vw, 2.5rem);
+    border: 1px solid var(--garisan);
+    border-radius: 1rem;
+    background: var(--putih);
+    box-shadow: 0 12px 32px #32145314;
+  }
+
+  .grid-kerjaya {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+  }
+
+  .jawatan {
+    padding: 1rem;
+    border: 1px solid var(--garisan);
+    border-radius: 0.75rem;
+    background: var(--ungu-pucat);
+  }
+
+  .jawatan h3 {
+    margin-top: 0;
+  }
+
+  dt {
+    margin-top: 0.75rem;
+    font-weight: 700;
+  }
+
+  dd {
+    margin-inline-start: 0;
+  }
+
+  .gambar-pengajian {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+    background: var(--putih);
+    border: 1px solid var(--garisan);
+    border-radius: 0.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .jadual-bekas {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    min-width: 38rem;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  caption {
+    padding-bottom: 0.65rem;
+    color: var(--teks-sekunder);
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: 0.8rem;
+    border: 1px solid var(--garisan);
+    vertical-align: top;
+  }
+
+  thead th {
+    background: var(--ungu-gelap);
+    color: var(--putih);
+  }
+
+  tbody th {
+    background: var(--ungu-pucat);
+  }
+
+  @media (max-width: 700px) {
     .hero-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
-      align-items: end;
-      gap: clamp(2rem, 6vw, 6rem);
+      grid-template-columns: 1fr;
     }
-
-    .hero-course {
-      margin: 0 0 1.1rem;
-      color: var(--biru);
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-
-    .hero h1 {
-      max-width: 13ch;
-      margin: 0;
-      font-size: clamp(2.8rem, 7.4vw, 6.65rem);
-      font-weight: 760;
-      line-height: 1.04;
-      letter-spacing: -0.06em;
-      text-wrap: balance;
-    }
-
-    .hero h1 span,
-    h3 {
-      color: var(--biru);
-    }
-
-    .hero-role {
-      margin: 1rem 0 0;
-      color: var(--teks);
-      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-      font-weight: 700;
-    }
-
-    .hero-description {
-      max-width: 58ch;
-      margin: 0.8rem 0 0;
-      color: var(--teks-sekunder);
-      font-size: 1.05rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 1.7rem;
-    }
-
-    .hero-actions a {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      padding: 0.72rem 1rem;
-      border: 1px solid var(--biru);
-      border-radius: 0.55rem;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .hero-primary {
-      background: var(--biru);
-      color: var(--putih);
-    }
-
-    .hero-primary:hover {
-      background: var(--teks);
-    }
-
-    .hero-secondary {
-      background: var(--putih);
-      color: var(--biru);
-    }
-
-    .hero-secondary:hover {
-      background: var(--biru-pucat);
-    }
-
-    .hero-study {
-      margin: 0;
-      padding: clamp(1.2rem, 4vw, 2.2rem);
-      border: 1px solid var(--garisan);
-      border-radius: 1.4rem 1.4rem 0.35rem 1.4rem;
-      background: var(--putih);
-      box-shadow: 0 18px 45px #163c6615;
-    }
-
-    .hero-study div + div {
-      margin-top: 1rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--garisan);
-    }
-
-    .hero-study dt {
-      margin: 0;
-      color: var(--biru);
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .hero-study dd {
-      margin: 0.2rem 0 0;
-      color: var(--teks);
-      font-size: clamp(1.15rem, 2vw, 1.45rem);
-      font-weight: 720;
-      line-height: 1.3;
-    }
-
-    .hero-study dd span {
-      display: block;
-      margin-top: 0.25rem;
-      color: var(--teks-sekunder);
-      font-size: 0.95rem;
-      font-weight: 500;
-    }
-
-    h2,
-    h3 {
-      line-height: 1.25;
-    }
-
-    h2 {
-      margin-top: 0;
-      font-size: clamp(1.5rem, 4vw, 2.25rem);
-    }
-
-    h3 {
-      margin: 1.5rem 0 0.5rem;
-    }
-
-    .kad p,
-    .kad li,
-    td,
-    dd {
-      color: var(--teks-sekunder);
-    }
-
-    strong,
-    th,
-    dt {
-      color: var(--teks);
-    }
-
-    li + li {
-      margin-top: 0.35rem;
-    }
-
-    .bahagian {
-      display: grid;
-      gap: 1rem;
-      padding-block: clamp(1.25rem, 5vw, 3rem);
-    }
-
-    .kad {
-      min-width: 0;
-      padding: clamp(1rem, 4vw, 2.5rem);
-      border: 1px solid var(--garisan);
-      border-radius: 1rem;
-      background: var(--putih);
-      box-shadow: 0 12px 32px #163c660d;
-    }
-
-    .grid-kerjaya {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-      gap: 1rem;
-    }
-
-    .jawatan {
-      padding: 1rem;
-      border: 1px solid var(--garisan);
-      border-radius: 0.75rem;
-      background: var(--biru-pucat);
-    }
-
-    .jawatan h3 {
-      margin-top: 0;
-    }
-
-    dt {
-      margin-top: 0.75rem;
-      font-weight: 700;
-    }
-
-    dd {
-      margin-inline-start: 0;
-    }
-
-    .gambar-pengajian {
-      display: block;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      object-position: center;
-      background: var(--putih);
-      border: 1px solid var(--garisan);
-      border-radius: 0.6rem;
-      margin-bottom: 1rem;
-    }
-
-    .jadual-bekas {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      min-width: 38rem;
-      border-collapse: collapse;
-      text-align: left;
-    }
-
-    caption {
-      padding-bottom: 0.65rem;
-      color: var(--teks-sekunder);
-      text-align: left;
-    }
-
-    th,
-    td {
-      padding: 0.8rem;
-      border: 1px solid var(--garisan);
-      vertical-align: top;
-    }
-
-    thead,
-    tbody th {
-      background: var(--biru-pucat);
-    }
-
-    @media (max-width: 700px) {
-      .hero-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .hero-side {
-  display: grid;
-  justify-items: center;
-  justify-self: center;
-  gap: 0.8rem;
-  width: min(100%, 15.5rem);
-}
-
-.hero-photo {
-  display: block;
-  width: min(100%, 15rem);
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: center 30%;
-  border: 1px solid var(--garisan);
-  border-radius: 1rem;
-  box-shadow: 0 12px 30px #163c661b;
-}
-
-.hero-side .hero-study {
-  width: 100%;
-  padding: 0.85rem 1rem;
-  border-radius: 0.9rem;
-}
-
-.hero-side .hero-study div + div {
-  margin-top: 0.55rem;
-  padding-top: 0.55rem;
-}
-
-.hero-side .hero-study dt {
-  font-size: 0.75rem;
-}
-
-.hero-side .hero-study dd {
-  font-size: 1rem;
-}
-
-.hero-side .hero-study dd span {
-  font-size: 0.84rem;
-}
-
-.hero-side {
-  width: min(100%, 16.5rem);
-}
-
-.hero-side .hero-photo,
-.hero-side .hero-study {
-  width: 100%;
-}
+  }
+</style>
   </style>
 </head>
 
@@ -450,7 +457,7 @@
           </p>
 
           <h1 id="tajuk-utama">Hi, I'm <span>Adam Adli.</span></h1>
-          <p class="hero-role">Computer Science Student</p>
+          <p class="hero-role">Final Year Student Bachelor in Computer Science (Software Development) with Honours</p>
 
           <p class="hero-description">
             I study software development at UniSZA and am interested in building
