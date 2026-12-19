@@ -363,6 +363,48 @@
         grid-template-columns: 1fr;
       }
     }
+
+    .hero-side {
+  display: grid;
+  justify-items: center;
+  justify-self: center;
+  gap: 0.8rem;
+  width: min(100%, 15.5rem);
+}
+
+.hero-photo {
+  display: block;
+  width: min(100%, 13rem);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 30%;
+  border: 1px solid var(--garisan);
+  border-radius: 1rem;
+  box-shadow: 0 12px 30px #163c661b;
+}
+
+.hero-side .hero-study {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 0.9rem;
+}
+
+.hero-side .hero-study div + div {
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+}
+
+.hero-side .hero-study dt {
+  font-size: 0.75rem;
+}
+
+.hero-side .hero-study dd {
+  font-size: 1rem;
+}
+
+.hero-side .hero-study dd span {
+  font-size: 0.84rem;
+}
   </style>
 </head>
 
@@ -418,18 +460,24 @@
           </div>
         </div>
 
-        <dl class="hero-study">
-          <div>
-            <dt>University</dt>
-            <dd>UniSZA</dd>
-          </div>
+        <div class="hero-side">
+  <img class="hero-photo"
+       src="images/adam-terkini.jpeg"
+       alt="Potret Adam Adli"
+       onerror="this.hidden = true">
 
-          <div>
-            <dt>Programme</dt>
-            <dd>Computer Science <span>(Software Development)</span></dd>
-          </div>
-        </dl>
-      </div>
+  <dl class="hero-study">
+    <div>
+      <dt>University</dt>
+      <dd>UniSZA</dd>
+    </div>
+
+    <div>
+      <dt>Programme</dt>
+      <dd>Computer Science <span>(Software Development)</span></dd>
+    </div>
+  </dl>
+</div>
     </section>
 
     <div class="container bahagian" id="kandungan">
