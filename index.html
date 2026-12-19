@@ -466,7 +466,7 @@
           </p>
 
           <div class="hero-actions">
-            <a class="hero-primary" href="#profil">
+            <a class="hero-primary" href="#kandungan">
               Explore My Portfolio <span aria-hidden="true">↗</span>
             </a>
             <a class="hero-secondary" href="#kerjaya-pilihan">
@@ -484,12 +484,12 @@
   <dl class="hero-study">
     <div>
       <dt>University</dt>
-      <dd>UniSZA</dd>
+      <dd>University Sultan Zainal Abidin (UniSZA)</dd>
     </div>
 
     <div>
       <dt>Programme</dt>
-      <dd>Computer Science <span>(Software Development)</span></dd>
+      <dd>Computer Science <span>(Software Development) with Honours</span></dd>
     </div>
   </dl>
 </div>
@@ -904,17 +904,22 @@
     const menuLinks = menu.querySelectorAll('a');
 
     function showSection(moveFocus) {
-      const target = document.getElementById(location.hash.slice(1));
-      const active = target && content.contains(target)
-        ? target.closest('.kad')
-        : home;
+  const target = document.getElementById(location.hash.slice(1));
+  const showAll = target === content;
+  let active = home;
 
-      home.hidden = active !== home;
-      content.hidden = active === home;
+  if (showAll) {
+    active = content;
+  } else if (target && content.contains(target)) {
+    active = target.closest('.kad') || home;
+  }
 
-      for (const section of sections) {
-        section.hidden = section !== active;
-      }
+  home.hidden = active !== home;
+  content.hidden = active === home;
+
+  for (const section of sections) {
+    section.hidden = !showAll && section !== active;
+  }
 
       for (const link of menuLinks) {
         if (link.hash === '#' + active.id) {
