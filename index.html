@@ -49,6 +49,10 @@
       outline-offset: 3px;
     }
 
+    [id] {
+      scroll-margin-top: calc(var(--tinggi-header) + 1rem);
+    }
+
     .header {
       position: sticky;
       z-index: 1;
@@ -83,7 +87,6 @@
       color: var(--biru);
       font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
     }
 
     .menu {
@@ -113,7 +116,6 @@
     .menu a:hover,
     .menu a[aria-current="page"] {
       background: var(--biru-cerah);
-      color: var(--teks);
     }
 
     .hero {
@@ -124,27 +126,123 @@
       padding-block: 3rem;
       background: radial-gradient(ellipse at 18% 18%, #c5e8ff, transparent 58%),
                   linear-gradient(145deg, #e9f6ff, #f8fbff 68%, #dbeeff);
-      text-align: center;
     }
 
-    .subjek {
-      max-width: 42ch;
-      margin: 0 auto 1rem;
-      color: var(--teks-sekunder);
-      font-weight: 650;
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+      align-items: end;
+      gap: clamp(2rem, 6vw, 6rem);
     }
 
-    h1 {
+    .hero-course {
+      margin: 0 0 1.1rem;
+      color: var(--biru);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      max-width: 13ch;
       margin: 0;
-      font-size: clamp(3.1rem, 10vw, 7.25rem);
-      line-height: 1.02;
-      letter-spacing: -0.065em;
+      font-size: clamp(2.8rem, 7.4vw, 6.65rem);
+      font-weight: 760;
+      line-height: 1.04;
+      letter-spacing: -0.06em;
       text-wrap: balance;
     }
 
-    h1 span,
+    .hero h1 span,
     h3 {
       color: var(--biru);
+    }
+
+    .hero-role {
+      margin: 1rem 0 0;
+      color: var(--teks);
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 700;
+    }
+
+    .hero-description {
+      max-width: 58ch;
+      margin: 0.8rem 0 0;
+      color: var(--teks-sekunder);
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.7rem;
+    }
+
+    .hero-actions a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.72rem 1rem;
+      border: 1px solid var(--biru);
+      border-radius: 0.55rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .hero-primary {
+      background: var(--biru);
+      color: var(--putih);
+    }
+
+    .hero-primary:hover {
+      background: var(--teks);
+    }
+
+    .hero-secondary {
+      background: var(--putih);
+      color: var(--biru);
+    }
+
+    .hero-secondary:hover {
+      background: var(--biru-pucat);
+    }
+
+    .hero-study {
+      margin: 0;
+      padding: clamp(1.2rem, 4vw, 2.2rem);
+      border: 1px solid var(--garisan);
+      border-radius: 1.4rem 1.4rem 0.35rem 1.4rem;
+      background: var(--putih);
+      box-shadow: 0 18px 45px #163c6615;
+    }
+
+    .hero-study div + div {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--garisan);
+    }
+
+    .hero-study dt {
+      margin: 0;
+      color: var(--biru);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .hero-study dd {
+      margin: 0.2rem 0 0;
+      color: var(--teks);
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      font-weight: 720;
+      line-height: 1.3;
+    }
+
+    .hero-study dd span {
+      display: block;
+      margin-top: 0.25rem;
+      color: var(--teks-sekunder);
+      font-size: 0.95rem;
+      font-weight: 500;
     }
 
     h2,
@@ -161,8 +259,8 @@
       margin: 1.5rem 0 0.5rem;
     }
 
-    p,
-    li,
+    .kad p,
+    .kad li,
     td,
     dd {
       color: var(--teks-sekunder);
@@ -172,6 +270,10 @@
     th,
     dt {
       color: var(--teks);
+    }
+
+    li + li {
+      margin-top: 0.35rem;
     }
 
     .bahagian {
@@ -187,10 +289,6 @@
       border-radius: 1rem;
       background: var(--putih);
       box-shadow: 0 12px 32px #163c660d;
-    }
-
-    [id] {
-      scroll-margin-top: calc(var(--tinggi-header) + 1rem);
     }
 
     .grid-kerjaya {
@@ -217,6 +315,18 @@
 
     dd {
       margin-inline-start: 0;
+    }
+
+    .gambar-pengajian {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center;
+      background: var(--putih);
+      border: 1px solid var(--garisan);
+      border-radius: 0.6rem;
+      margin-bottom: 1rem;
     }
 
     .jadual-bekas {
@@ -248,20 +358,10 @@
       background: var(--biru-pucat);
     }
 
-    li + li {
-      margin-top: 0.35rem;
-    }
-
-    .gambar-pengajian {
-      display: block;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      object-position: center;
-      background: var(--putih);
-      border: 1px solid var(--garisan);
-      border-radius: 0.6rem;
-      margin-bottom: 1rem;
+    @media (max-width: 700px) {
+      .hero-layout {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -274,8 +374,9 @@
       <nav aria-label="Navigasi portfolio">
         <details class="pilihan" id="pilihan-bahagian">
           <summary>Know More About Me</summary>
+
           <ul class="menu">
-            <li><a href="#utama">Main Pages</a></li>
+            <li><a href="#utama">Home</a></li>
             <li><a href="#profil">Profile</a></li>
             <li><a href="#kerjaya">Career Exploration</a></li>
             <li><a href="#kerjaya-pilihan">Selected Career</a></li>
@@ -291,84 +392,135 @@
   </header>
 
   <main>
-    <section class="hero" id="utama">
-      <div class="container">
-        <p class="subjek" lang="en">
-          CSA30203 · Special Topics in Computer Network Security
-        </p>
-        <h1>Hye, im <span>Adam Adli.</span></h1>
+    <section class="hero" id="utama" lang="en" aria-labelledby="tajuk-utama">
+      <div class="container hero-layout">
+        <div class="hero-intro">
+          <p class="hero-course">
+            CSA30203 · Special Topics in Computer Network Security
+          </p>
+
+          <h1 id="tajuk-utama">Hi, I'm <span>Adam Adli.</span></h1>
+          <p class="hero-role">Computer Science Student</p>
+
+          <p class="hero-description">
+            I study software development at UniSZA and am interested in building
+            secure web applications. This portfolio brings together my academic
+            journey, career research and plan to become a Secure Software Developer.
+          </p>
+
+          <div class="hero-actions">
+            <a class="hero-primary" href="#profil">
+              Explore My Portfolio <span aria-hidden="true">↗</span>
+            </a>
+            <a class="hero-secondary" href="#kerjaya-pilihan">
+              My Career Direction
+            </a>
+          </div>
+        </div>
+
+        <dl class="hero-study">
+          <div>
+            <dt>University</dt>
+            <dd>UniSZA</dd>
+          </div>
+
+          <div>
+            <dt>Programme</dt>
+            <dd>Computer Science <span>(Software Development)</span></dd>
+          </div>
+        </dl>
       </div>
     </section>
 
     <div class="container bahagian" id="kandungan">
-      <section class="kad" id="profil">
-  <h2>Academic Background and Interests</h2>
+      <section class="kad" id="profil" lang="en">
+        <h2>Academic Background and Interests</h2>
 
-  <div class="grid-kerjaya">
-    <article class="jawatan">
-      <img class="gambar-pengajian"
-           src="images/sekolah-menengah.jpeg"
-           alt="Gambar semasa pengajian di SMK Chukai">
-      <h3>1. Sekolah Menengah</h3>
-      <p><strong>SMK Chukai, Kemaman . 2017</strong></p>
-      <p>
-        I started my secondary schooling here and in my first year I was appointed as a library monitor.
-      </p>
-    </article>
+        <div class="grid-kerjaya">
+          <article class="jawatan">
+            <img class="gambar-pengajian"
+                 src="images/sekolah-menengah.jpeg"
+                 alt="Gambar semasa pengajian di SMK Chukai">
+            <h3>1. Sekolah Menengah</h3>
+            <p><strong>SMK Chukai, Kemaman · 2017</strong></p>
+            <p>
+              I started my secondary schooling here and in my first year I was
+              appointed as a library monitor.
+            </p>
+          </article>
 
-    <article class="jawatan">
-      <img class="gambar-pengajian"
-           src="images/tahfiz.jpeg"
-           alt="Gambar berkaitan pengajian tahfiz">
-      <h3>2. Tahfiz</h3>
-      <p><strong>Tahfiz Raudhah Ribat As-Syafie, Kijal, Kemaman . 2018</strong></p>
-      <p>
-        I continued at tahfiz for three years. In the second year, I had completed memorizing the Quran and continued for a year with the certificate, then stopped to continue with the SPM.
-      </p>
-    </article>
+          <article class="jawatan">
+            <img class="gambar-pengajian"
+                 src="images/tahfiz.jpeg"
+                 alt="Gambar berkaitan pengajian tahfiz">
+            <h3>2. Tahfiz</h3>
+            <p><strong>Tahfiz Raudhah Ribat As-Syafie, Kijal, Kemaman · 2018</strong></p>
+            <p>
+              I continued at tahfiz for three years. In the second year, I had
+              completed memorizing the Quran and continued for a year with the
+              certificate, then stopped to continue with the SPM.
+            </p>
+          </article>
 
-    <article class="jawatan">
-      <img class="gambar-pengajian"
-           src="images/spm.jpeg"
-           alt="Gambar berkaitan pengajian SPM">
-      <h3>3. Sijil Pelajaran Malaysia (SPM)</h3>
-      <p><strong>Darul Huffaz Tati Skill (UC TATI) . 2022 - 2021</strong></p>
-      <p>
-        I tried to sit for the SPM here as a private candidate by taking 8 subjects and studying two syllabuses from Form 4 and 5 in one year. With the determination I had, I passed and managed to continue to further studies.
-      </p>
-    </article>
+          <article class="jawatan">
+            <img class="gambar-pengajian"
+                 src="images/spm.jpeg"
+                 alt="Gambar berkaitan pengajian SPM">
+            <h3>3. Sijil Pelajaran Malaysia (SPM)</h3>
+            <p><strong>Darul Huffaz Tati Skill (UC TATI) · 2021–2022</strong></p>
+            <p>
+              I tried to sit for the SPM here as a private candidate by taking
+              8 subjects and studying two syllabuses from Form 4 and 5 in one
+              year. With the determination I had, I passed and managed to
+              continue to further studies.
+            </p>
+          </article>
 
-    <article class="jawatan">
-      <img class="gambar-pengajian"
-           src="images/stpm.jpeg"
-           alt="Gambar berkaitan pengajian STPM">
-      <h3>4. Sijil Tinggi Pelarajaran Malaysia (STPM)</h3>
-      <p><strong>Sekolah Menengah Sultan Ismail, Kemaman . 2022 - 2023</strong></p>
-      <p>
-        With my SPM results, I continued my studies to the STPM level as an early step to pursue a degree sooner. Here, I was appointed as the MPP for the spirituality and welfare executive committee, and also became a member of the school photographers. Driven by strong enthusiasm, I successfully graduated and was able to continue on to degree studies.
-      </p>
-    </article>
+          <article class="jawatan">
+            <img class="gambar-pengajian"
+                 src="images/stpm.jpeg"
+                 alt="Gambar berkaitan pengajian STPM">
+            <h3>4. Sijil Tinggi Persekolahan Malaysia (STPM)</h3>
+            <p><strong>Sekolah Menengah Sultan Ismail, Kemaman · 2022–2023</strong></p>
+            <p>
+              With my SPM results, I continued my studies to the STPM level as
+              an early step to pursue a degree sooner. Here, I was appointed as
+              the MPP for the spirituality and welfare executive committee, and
+              also became a member of the school photographers. Driven by strong
+              enthusiasm, I successfully graduated and was able to continue on
+              to degree studies.
+            </p>
+          </article>
 
-    <article class="jawatan">
-      <img class="gambar-pengajian"
-           src="images/pengajian-semasa.jpeg"
-           alt="Gambar berkaitan pengajian semasa di universiti">
-      <h3>5. Degree</h3>
-      <p><strong>Science Computer (Software Decelopment) . UniSZA</strong></p>
-      <p>
-        stepping into a more challenging world in every way. here, many memories were made, lots of new friends and also too much new knowledge that I learned, especially in the field of computer science.
-      </p>
-    </article>
-  </div>
+          <article class="jawatan">
+            <img class="gambar-pengajian"
+                 src="images/pengajian-semasa.jpeg"
+                 alt="Gambar berkaitan pengajian semasa di universiti">
+            <h3>5. Degree</h3>
+            <p><strong>Computer Science (Software Development) · UniSZA</strong></p>
+            <p>
+              Stepping into a more challenging world in every way. Here, many
+              memories were made, lots of new friends and also too much new
+              knowledge that I learned, especially in the field of computer
+              science.
+            </p>
+          </article>
+        </div>
 
-  <h3>Interests and Initial Goal</h3>
-  <p>
-    I am interested in web system development and database management. Throughout my studies, I have learned a lot about how to create applications and websites, and also how to ensure the security of those applications and websites from any attacks. So a software developer also needs to know all aspects, not just focus only on software development.
-  </p>
-  <p>
-    My initial goal is to become a Secure Software Developer. I want to learn how to build web applications that protect user access and data.
-  </p>
-</section>
+        <h3>Interests and Initial Goal</h3>
+        <p>
+          I am interested in web system development and database management.
+          Throughout my studies, I have learned a lot about how to create
+          applications and websites, and also how to ensure the security of
+          those applications and websites from any attacks. So a software
+          developer also needs to know all aspects, not just focus only on
+          software development.
+        </p>
+        <p>
+          My initial goal is to become a Secure Software Developer. I want to
+          learn how to build web applications that protect user access and data.
+        </p>
+      </section>
 
       <section class="kad" id="kerjaya">
         <h2>Career Exploration</h2>
@@ -464,6 +616,7 @@
       <section class="kad" id="kerjaya-pilihan">
         <h2>Selected Career</h2>
         <h3>Secure Software Developer</h3>
+
         <p>
           Saya memilih kerjaya ini kerana saya minat membina fungsi aplikasi
           web dan mahu mempelajari cara melindungi pengguna semasa
@@ -478,11 +631,13 @@
           antara pelayar dengan pelayan.
         </p>
         <p>Dalam sistem pengurusan acara, tanggungjawab keselamatan boleh melibatkan:</p>
+
         <ul>
           <li><strong>Pengesahan identiti:</strong> Semak identiti pengguna semasa log masuk.</li>
           <li><strong>Kawalan akses:</strong> Semak kebenaran pada pelayan sebelum menerima permintaan untuk mengubah acara.</li>
           <li><strong>Pengujian keselamatan:</strong> Uji bahawa penganjur yang dibenarkan boleh mengubah acara dan bahawa akaun pelajar ditolak daripada fungsi tersebut.</li>
         </ul>
+
         <p><a href="#rujukan-owasp">Rujukan kawalan keselamatan aplikasi web</a></p>
       </section>
 
@@ -615,7 +770,6 @@
       <section class="kad" id="refleksi">
         <h2>Reflection</h2>
 
-        <!-- Semak bahawa refleksi ini sepadan dengan pengalaman dan komitmen awak. -->
         <p>
           Kajian ini membantu saya memahami bahawa Secure Software Developer
           perlu memikirkan cara menguji kawalan keselamatan seawal peringkat
@@ -640,7 +794,7 @@
       </section>
 
       <section class="kad" id="bukti">
-        <h2>Evedince and References</h2>
+        <h2>Evidence and References</h2>
 
         <h3>Bukti projek sendiri</h3>
         <p>
@@ -651,17 +805,13 @@
           akses dalam portfolio ini.
         </p>
 
-        <!--
-          Tambah tangkapan skrin sebenar projek apabila fail gambar tersedia.
-          Simpan gambar sebagai images/fyp-sistem-acara.png, kemudian
-          tampal kod ini di bawah perenggan bukti projek:
-
-          <figure>
-            <img src="images/fyp-sistem-acara.png"
-                 alt="Paparan modul dalam prototaip sistem pengurusan acara"
-                 style="max-width: 100%; height: auto;">
-            <figcaption>Prototaip sistem pengurusan acara universiti.</figcaption>
-          </figure>
+        <!-- Tambah gambar di bawah apabila images/fyp-sistem-acara.png tersedia.
+        <figure>
+          <img src="images/fyp-sistem-acara.png"
+               alt="Paparan modul dalam prototaip sistem pengurusan acara"
+               style="max-width: 100%; height: auto;">
+          <figcaption>Prototaip sistem pengurusan acara universiti.</figcaption>
+        </figure>
         -->
 
         <h3>Iklan jawatan</h3>
@@ -672,6 +822,7 @@
             </a>
             <br>Contoh tanggungjawab menyemak kod dan mendokumenkan risiko aplikasi.
           </li>
+
           <li id="rujukan-accenture">
             <a href="https://www.accenture.com/my-en/careers/jobdetails?id=14879424_en">
               Accenture Malaysia — DevSecOps Engineer
@@ -764,11 +915,13 @@
 
     menu.addEventListener('click', (event) => {
       const link = event.target.closest('a');
+
       if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
         return;
       }
 
       menu.open = false;
+
       if (link.hash === location.hash) {
         showSection(true);
       }
